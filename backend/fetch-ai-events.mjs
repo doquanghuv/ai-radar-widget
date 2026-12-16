@@ -10,7 +10,7 @@ const __dirname = path.dirname(__filename);
 const DOCS_DIR = path.resolve(__dirname, '../docs');
 const OUTPUT_JSON = path.join(DOCS_DIR, 'ai-events.json');
 const TIMEZONE = 'Asia/Ho_Chi_Minh';
-const MODEL_NAME = 'gemini-2.5-flash';
+const MODEL_NAME = 'gemini-3.5-flash-lite';
 const FETCH_TIMEOUT_MS = 15_000;
 
 const RSS_SOURCES = [
