@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Radar — Tin tức &amp; Sự kiện AI theo tuần</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #12141a;
+      --surface-hover: #191d26;
+      --border: #242938;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --release-bg: rgba(59, 130, 246, 0.16);
+      --release-fg: #60a5fa;
+      --tool-bg: rgba(168, 85, 247, 0.16);
+      --tool-fg: #c084fc;
+      --event-bg: rgba(249, 115, 22, 0.16);
+      --event-fg: #fb923c;
+      --news-bg: rgba(156, 163, 175, 0.16);
+      --news-fg: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      padding: 20px 14px 40px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .widget-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .updated {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #0d0f14;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: #232836;
+      color: var(--text);
+    }
+
+    .tab-count {
+      font-size: 0.72rem;
+      opacity: 0.75;
+    }
+
+    .week-panel {
+      display: none;
+    }
+
+    .week-panel.active {
+      display: block;
+    }
+
+    .week-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .week-heading h2 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .week-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .event-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: #161922;
+      border: 1px solid #202534;
+      border-radius: 12px;
+      padding: 11px 13px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .event-card:hover {
+      background: var(--surface-hover);
+      border-color: #323a50;
+      transform: translateY(-1px);
+    }
+
+    .event-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    .event-date {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .tag-release { background: var(--release-bg); color: var(--release-fg); }
+    .tag-tool { background: var(--tool-bg); color: var(--tool-fg); }
+    .tag-event { background: var(--event-bg); color: var(--event-fg); }
+    .tag-news { background: var(--news-bg); color: var(--news-fg); }
+
+    .event-source {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .event-title {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 28px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: #60a5fa;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="widget-shell">
+      <header class="header">
+        <div class="brand">
+          <span class="dot" aria-hidden="true"></span>
+          <h1>AI Radar</h1>
+        </div>
+        <div class="updated">Cập nhật: 2026-12-16 07:00<br />Asia/Ho_Chi_Minh</div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Chọn tuần">
+          <button class="tab-btn active" data-tab="this_week" type="button">Tuần này <span class="tab-count">4</span></button>
+          <button class="tab-btn" data-tab="upcoming" type="button">Sắp tới <span class="tab-count">3</span></button>
+          <button class="tab-btn" data-tab="last_week" type="button">Tuần trước <span class="tab-count">3</span></button>
+      </nav>
+
+      
+        <section class="week-panel active" id="panel-this_week" data-panel="this_week">
+          <div class="week-heading">
+            <h2>Tuần 51 (14/12 – 20/12)</h2>
+            <span class="week-sub">4 mục</span>
+          </div>
+          <div class="event-list">
+            
+          <a class="event-card" href="https://blog.google/technology/ai/" target="_blank" rel="noopener noreferrer">
+            <div class="event-meta">
+              <span class="event-date">16/12</span>
+              <span class="badge tag-release">Release</span>
+              <span class="event-source">Google AI</span>
+            </div>
+            <div class="event-title">Google ra mắt Gemini 2.5 Flash với Search Grounding nhanh hơn</div>
+          </a>
+
+          <a class="event-card" href="https://openai.com/news/" target="_blank" rel="noopener noreferrer">
+            <div class="event-meta">
+              <span class="event-date">15/12</span>
+              <span class="badge tag-release">Release</span>
+              <span class="event-source">OpenAI</span>
+            </div>
+            <div class="event-title">OpenAI cập nhật API Realtime hỗ trợ âm thanh độ trễ thấp</div>
+          </a>
+
+          <a class="event-card" href="https://huggingface.co/blog" target="_blank" rel="noopener noreferrer">
+            <div class="event-meta">
+              <span class="event-date">15/12</span>
+              <span class="badge tag-tool">Tool</span>
+              <span class="event-source">Hugging Face</span>
+            </div>
+            <div class="event-title">Hugging Face phát hành bộ công cụ đánh giá Agent mã nguồn mở</div>
+          </a>
+
+          <a class="event-card" href="https://techcrunch.com/category/artificial-intelligence/" target="_blank" rel="noopener noreferrer">
+            <div class="event-meta">
+              <span class="event-date">14/12</span>
+              <span class="badge tag-news">News</span>
+              <span class="event-source">TechCrunch AI</span>
+            </div>
+            <div class="event-title">Xu hướng triển khai Small Language Models trực tiếp trên Android</div>
+          </a>
+          </div>
+        </section>
+
+        <section class="week-panel" id="panel-upcoming" data-panel="upcoming">
+          <div class="week-heading">
+            <h2>Các tuần tới</h2>
+            <span class="week-sub">3 mục</span>
+          </div>
+          <div class="event-list">
+            
+          <a class="event-card" href="https://huggingface.co/spaces/huggingface/ai-deadlines" target="_blank" rel="noopener noreferrer">
+            <div class="event-meta">
+              <span class="event-date">22/12</span>
+              <span class="badge tag-event">Event</span>
+              <span class="event-source">AI Deadlines</span>
+            </div>
+            <div class="event-title">AI Developer Summit 2026: Keynote về Agentic Workflows</div>
+          </a>
+
+          <a class="event-card" href="https://www.ces.tech/" target="_blank" rel="noopener noreferrer">
+            <div class="event-meta">
+              <span class="event-date">06/01</span>
+              <span class="badge tag-event">Event</span>
+              <span class="event-source">CES</span>
+            </div>
+            <div class="event-title">CES 2027 AI Keynote — NVIDIA &amp; đối tác phần cứng AI</div>
+          </a>
+
+          <a class="event-card" href="https://huggingface.co/spaces/huggingface/ai-deadlines" target="_blank" rel="noopener noreferrer">
+            <div class="event-meta">
+              <span class="event-date">12/01</span>
+              <span class="badge tag-event">Event</span>
+              <span class="event-source">Vietnam AI</span>
+            </div>
+            <div class="event-title">Vietnam AI &amp; GenAI Meetup đầu năm tại TP.HCM &amp; Hà Nội</div>
+          </a>
+          </div>
+        </section>
+
+        <section class="week-panel" id="panel-last_week" data-panel="last_week">
+          <div class="week-heading">
+            <h2>Tuần 50 (07/12 – 13/12)</h2>
+            <span class="week-sub">3 mục</span>
+          </div>
+          <div class="event-list">
+            
+          <a class="event-card" href="https://deepmind.google/discover/blog/" target="_blank" rel="noopener noreferrer">
+            <div class="event-meta">
+              <span class="event-date">12/12</span>
+              <span class="badge tag-news">News</span>
+              <span class="event-source">Google DeepMind</span>
+            </div>
+            <div class="event-title">DeepMind công bố nghiên cứu mới về suy luận đa bước cho LLM</div>
+          </a>
+
+          <a class="event-card" href="https://news.ycombinator.com/" target="_blank" rel="noopener noreferrer">
+            <div class="event-meta">
+              <span class="event-date">10/12</span>
+              <span class="badge tag-tool">Tool</span>
+              <span class="event-source">Hacker News</span>
+            </div>
+            <div class="event-title">Bản cập nhật mới cho các công cụ lập trình AI trên terminal</div>
+          </a>
+
+          <a class="event-card" href="https://www.theverge.com/ai-artificial-intelligence" target="_blank" rel="noopener noreferrer">
+            <div class="event-meta">
+              <span class="event-date">08/12</span>
+              <span class="badge tag-release">Release</span>
+              <span class="event-source">The Verge AI</span>
+            </div>
+            <div class="event-title">Tổng hợp các mô hình open-weight nổi bật nhất quý 4</div>
+          </a>
+          </div>
+        </section>
+
+      <footer class="footer">
+        <span>Tự động tổng hợp hằng ngày</span>
+        <a href="./ai-events.json" target="_blank" rel="noopener noreferrer">Xem JSON Feed &rarr;</a>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.week-panel');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        panels.forEach((p) => p.classList.toggle('active', p.dataset.panel === target));
+      });
+    });
+  </script>
+</body>
+</html>

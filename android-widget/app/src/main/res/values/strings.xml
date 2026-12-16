@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI Radar</string>
+    <string name="widget_name">AI Radar</string>
+    <string name="widget_description">Tin tức, bản phát hành &amp; sự kiện AI theo tuần</string>
+    <string name="tab_this_week">Tuần này</string>
+    <string name="tab_upcoming">Sắp tới</string>
+    <string name="tab_last_week">Tuần trước</string>
+    <string name="refresh_desc">Làm mới dữ liệu</string>
+    <string name="widget_empty_text">Chưa có dữ liệu. Chạm nút làm mới hoặc cấu hình URL trong app AI Radar.</string>
+    <string name="config_title">AI Radar Widget</string>
+    <string name="config_subtitle">Cấu hình nguồn JSON Feed để tự động đồng bộ tin tức &amp; sự kiện AI lên màn hình chính.</string>
+    <string name="config_url_label">JSON Feed URL</string>
+    <string name="config_url_hint">https://&lt;USERNAME&gt;.github.io/ai-radar-widget/ai-events.json</string>
+    <string name="config_url_note">Thay &lt;USERNAME&gt; bằng tên tài khoản GitHub của bạn sau khi bật GitHub Pages (/docs).</string>
+    <string name="config_save_sync">Lưu &amp; Đồng bộ ngay</string>
+    <string name="config_status_title">Trạng thái đồng bộ gần nhất</string>
+    <string name="config_status_empty">Chưa đồng bộ lần nào.</string>
+</resources>

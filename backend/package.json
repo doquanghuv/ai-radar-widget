@@ -1,0 +1,17 @@
+{
+  "name": "ai-radar-backend",
+  "version": "1.0.0",
+  "description": "Automated AI news, releases, and events aggregator for AI Radar Widget",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "fetch": "node fetch-ai-events.mjs",
+    "render": "node render-preview.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "rss-parser": "^3.13.0"
+  }
+}

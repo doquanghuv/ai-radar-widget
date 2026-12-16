@@ -1,0 +1,94 @@
+{
+  "updatedAt": "2026-12-16 07:00",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "weeks": [
+    {
+      "id": "this_week",
+      "label": "Tuần 51 (14/12 – 20/12)",
+      "items": [
+        {
+          "date": "16/12",
+          "title": "Google ra mắt Gemini 2.5 Flash với Search Grounding nhanh hơn",
+          "tag": "release",
+          "source": "Google AI",
+          "url": "https://blog.google/technology/ai/"
+        },
+        {
+          "date": "15/12",
+          "title": "OpenAI cập nhật API Realtime hỗ trợ âm thanh độ trễ thấp",
+          "tag": "release",
+          "source": "OpenAI",
+          "url": "https://openai.com/news/"
+        },
+        {
+          "date": "15/12",
+          "title": "Hugging Face phát hành bộ công cụ đánh giá Agent mã nguồn mở",
+          "tag": "tool",
+          "source": "Hugging Face",
+          "url": "https://huggingface.co/blog"
+        },
+        {
+          "date": "14/12",
+          "title": "Xu hướng triển khai Small Language Models trực tiếp trên Android",
+          "tag": "news",
+          "source": "TechCrunch AI",
+          "url": "https://techcrunch.com/category/artificial-intelligence/"
+        }
+      ]
+    },
+    {
+      "id": "upcoming",
+      "label": "Các tuần tới",
+      "items": [
+        {
+          "date": "22/12",
+          "title": "AI Developer Summit 2026: Keynote về Agentic Workflows",
+          "tag": "event",
+          "source": "AI Deadlines",
+          "url": "https://huggingface.co/spaces/huggingface/ai-deadlines"
+        },
+        {
+          "date": "06/01",
+          "title": "CES 2027 AI Keynote — NVIDIA & đối tác phần cứng AI",
+          "tag": "event",
+          "source": "CES",
+          "url": "https://www.ces.tech/"
+        },
+        {
+          "date": "12/01",
+          "title": "Vietnam AI & GenAI Meetup đầu năm tại TP.HCM & Hà Nội",
+          "tag": "event",
+          "source": "Vietnam AI",
+          "url": "https://huggingface.co/spaces/huggingface/ai-deadlines"
+        }
+      ]
+    },
+    {
+      "id": "last_week",
+      "label": "Tuần 50 (07/12 – 13/12)",
+      "items": [
+        {
+          "date": "12/12",
+          "title": "DeepMind công bố nghiên cứu mới về suy luận đa bước cho LLM",
+          "tag": "news",
+          "source": "Google DeepMind",
+          "url": "https://deepmind.google/discover/blog/"
+        },
+        {
+          "date": "10/12",
+          "title": "Bản cập nhật mới cho các công cụ lập trình AI trên terminal",
+          "tag": "tool",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/"
+        },
+        {
+          "date": "08/12",
+          "title": "Tổng hợp các mô hình open-weight nổi bật nhất quý 4",
+          "tag": "release",
+          "source": "The Verge AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence"
+        }
+      ]
+    }
+  ]
+}

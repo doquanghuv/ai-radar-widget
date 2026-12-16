@@ -1,0 +1,15 @@
+# Node.js backend
+backend/node_modules/
+backend/.env
+
+# Android build artifacts
+android-widget/.gradle/
+android-widget/build/
+android-widget/app/build/
+android-widget/local.properties
+android-widget/.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
