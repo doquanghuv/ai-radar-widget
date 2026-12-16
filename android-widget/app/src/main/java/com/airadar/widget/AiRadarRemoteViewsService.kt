@@ -2,6 +2,7 @@ package com.airadar.widget
 
 import android.content.Context
 import android.content.Intent
+import android.os.Binder
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
 import androidx.core.content.ContextCompat
@@ -69,9 +70,14 @@ private class AiRadarRemoteViewsFactory(
     override fun hasStableIds(): Boolean = false
 
     private fun loadFromCache() {
-        val cached = RadarPrefs.getCachedJson(context)
-        val feed = RadarFeed.fromJson(cached)
-        val selectedTab = RadarPrefs.getSelectedTab(context)
-        items = feed?.getWeekById(selectedTab)?.items ?: emptyList()
+        val token = Binder.clearCallingIdentity()
+        try {
+            val cached = RadarPrefs.getCachedJson(context)
+            val feed = RadarFeed.fromJson(cached)
+            val selectedTab = RadarPrefs.getSelectedTab(context)
+            items = feed?.getWeekById(selectedTab)?.items ?: emptyList()
+        } finally {
+            Binder.restoreCallingIdentity(token)
+        }
     }
 }

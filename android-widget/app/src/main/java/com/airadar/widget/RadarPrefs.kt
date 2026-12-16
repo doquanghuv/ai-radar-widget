@@ -1,5 +1,6 @@
 package com.airadar.widget
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
 
@@ -21,16 +22,18 @@ object RadarPrefs {
         return prefs(context).getString(KEY_FEED_URL, DEFAULT_FEED_URL) ?: DEFAULT_FEED_URL
     }
 
+    @SuppressLint("ApplySharedPref")
     fun setFeedUrl(context: Context, url: String) {
-        prefs(context).edit().putString(KEY_FEED_URL, url.trim()).apply()
+        prefs(context).edit().putString(KEY_FEED_URL, url.trim()).commit()
     }
 
     fun getCachedJson(context: Context): String {
         return prefs(context).getString(KEY_CACHED_JSON, "") ?: ""
     }
 
+    @SuppressLint("ApplySharedPref")
     fun setCachedJson(context: Context, json: String) {
-        prefs(context).edit().putString(KEY_CACHED_JSON, json).apply()
+        prefs(context).edit().putString(KEY_CACHED_JSON, json).commit()
     }
 
     fun getSelectedTab(context: Context): String {
@@ -38,15 +41,17 @@ object RadarPrefs {
             ?: RadarFeed.TAB_THIS_WEEK
     }
 
+    @SuppressLint("ApplySharedPref")
     fun setSelectedTab(context: Context, tabId: String) {
-        prefs(context).edit().putString(KEY_SELECTED_TAB, tabId).apply()
+        prefs(context).edit().putString(KEY_SELECTED_TAB, tabId).commit()
     }
 
     fun getLastSyncStatus(context: Context): String {
         return prefs(context).getString(KEY_LAST_SYNC_STATUS, "") ?: ""
     }
 
+    @SuppressLint("ApplySharedPref")
     fun setLastSyncStatus(context: Context, status: String) {
-        prefs(context).edit().putString(KEY_LAST_SYNC_STATUS, status).apply()
+        prefs(context).edit().putString(KEY_LAST_SYNC_STATUS, status).commit()
     }
 }

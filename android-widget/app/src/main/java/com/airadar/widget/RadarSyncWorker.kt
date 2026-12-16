@@ -1,12 +1,18 @@
 package com.airadar.widget
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.Context
+import android.os.Build
+import androidx.core.app.NotificationCompat
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
+import androidx.work.ForegroundInfo
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequest
 import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.OutOfQuotaPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.Worker
@@ -24,6 +30,29 @@ class RadarSyncWorker(
     appContext: Context,
     workerParams: WorkerParameters
 ) : Worker(appContext, workerParams) {
+
+    override fun getForegroundInfo(): ForegroundInfo {
+        val channelId = "ai_radar_sync_channel"
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val nm = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            val channel = NotificationChannel(
+                channelId,
+                "AI Radar Sync",
+                NotificationManager.IMPORTANCE_LOW
+            )
+            nm.createNotificationChannel(channel)
+        }
+
+        val notification = NotificationCompat.Builder(applicationContext, channelId)
+            .setSmallIcon(R.drawable.ic_refresh)
+            .setContentTitle("AI Radar")
+            .setContentText("Đang đồng bộ tin tức AI...")
+            .setOngoing(true)
+            .setSilent(true)
+            .build()
+
+        return ForegroundInfo(SYNC_NOTIFICATION_ID, notification)
+    }
 
     override fun doWork(): Result {
         val urlStr = RadarPrefs.getFeedUrl(applicationContext).trim()
@@ -58,6 +87,7 @@ class RadarSyncWorker(
                     applicationContext,
                     "[$nowLabel] Lỗi HTTP $code khi tải dữ liệu."
                 )
+                AiRadarWidgetProvider.refreshAllWidgets(applicationContext)
                 return Result.retry()
             }
 
@@ -71,6 +101,7 @@ class RadarSyncWorker(
                     applicationContext,
                     "[$nowLabel] Dữ liệu JSON không đúng định dạng."
                 )
+                AiRadarWidgetProvider.refreshAllWidgets(applicationContext)
                 return Result.failure()
             }
 
@@ -86,6 +117,7 @@ class RadarSyncWorker(
                 applicationContext,
                 "[$nowLabel] Lỗi mạng: ${e.localizedMessage ?: "Không thể kết nối"}"
             )
+            AiRadarWidgetProvider.refreshAllWidgets(applicationContext)
             Result.retry()
         } finally {
             conn?.disconnect()
@@ -95,6 +127,7 @@ class RadarSyncWorker(
     companion object {
         private const val PERIODIC_WORK_NAME = "ai_radar_periodic_sync"
         private const val ONE_TIME_WORK_NAME = "ai_radar_manual_sync"
+        private const val SYNC_NOTIFICATION_ID = 1001
 
         fun schedulePeriodicSync(context: Context) {
             val constraints = Constraints.Builder()
@@ -119,6 +152,7 @@ class RadarSyncWorker(
 
             val request = OneTimeWorkRequestBuilder<RadarSyncWorker>()
                 .setConstraints(constraints)
+                .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
                 .build()
 
             WorkManager.getInstance(context.applicationContext).enqueueUniqueWork(

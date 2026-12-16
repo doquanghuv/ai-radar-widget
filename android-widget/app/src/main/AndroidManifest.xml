@@ -28,8 +28,10 @@
             android:label="@string/widget_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.airadar.widget.ACTION_TAB_THIS_WEEK" />
+                <action android:name="com.airadar.widget.ACTION_TAB_UPCOMING" />
+                <action android:name="com.airadar.widget.ACTION_TAB_LAST_WEEK" />
                 <action android:name="com.airadar.widget.ACTION_REFRESH" />
-                <action android:name="com.airadar.widget.ACTION_SELECT_TAB" />
                 <action android:name="com.airadar.widget.ACTION_OPEN_URL" />
             </intent-filter>
             <meta-data

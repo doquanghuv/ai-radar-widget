@@ -28,6 +28,8 @@ class AiRadarWidgetProvider : AppWidgetProvider() {
         for (appWidgetId in appWidgetIds) {
             updateAppWidget(context, appWidgetManager, appWidgetId)
         }
+        @Suppress("DEPRECATION")
+        appWidgetManager.notifyAppWidgetViewDataChanged(appWidgetIds, R.id.widget_list)
 
         if (RadarPrefs.getCachedJson(context).isBlank()) {
             RadarSyncWorker.enqueueOneTimeSync(context)
@@ -37,15 +39,13 @@ class AiRadarWidgetProvider : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         when (intent.action) {
-            ACTION_REFRESH -> {
-                RadarSyncWorker.enqueueOneTimeSync(context)
-                refreshAllWidgets(context)
-            }
+            ACTION_TAB_THIS_WEEK -> handleTabSwitch(context, RadarFeed.TAB_THIS_WEEK)
+            ACTION_TAB_UPCOMING -> handleTabSwitch(context, RadarFeed.TAB_UPCOMING)
+            ACTION_TAB_LAST_WEEK -> handleTabSwitch(context, RadarFeed.TAB_LAST_WEEK)
 
-            ACTION_SELECT_TAB -> {
-                val tabId = intent.getStringExtra(EXTRA_TAB_ID) ?: RadarFeed.TAB_THIS_WEEK
-                RadarPrefs.setSelectedTab(context, tabId)
-                refreshAllWidgets(context)
+            ACTION_REFRESH -> {
+                refreshAllWidgets(context, statusOverride = "Đang cập nhật...")
+                RadarSyncWorker.enqueueOneTimeSync(context)
             }
 
             ACTION_OPEN_URL -> {
@@ -64,21 +64,34 @@ class AiRadarWidgetProvider : AppWidgetProvider() {
         }
     }
 
+    private fun handleTabSwitch(context: Context, tabId: String) {
+        RadarPrefs.setSelectedTab(context, tabId)
+        refreshAllWidgets(context)
+    }
+
     companion object {
+        const val ACTION_TAB_THIS_WEEK = "com.airadar.widget.ACTION_TAB_THIS_WEEK"
+        const val ACTION_TAB_UPCOMING = "com.airadar.widget.ACTION_TAB_UPCOMING"
+        const val ACTION_TAB_LAST_WEEK = "com.airadar.widget.ACTION_TAB_LAST_WEEK"
         const val ACTION_REFRESH = "com.airadar.widget.ACTION_REFRESH"
-        const val ACTION_SELECT_TAB = "com.airadar.widget.ACTION_SELECT_TAB"
         const val ACTION_OPEN_URL = "com.airadar.widget.ACTION_OPEN_URL"
-        const val EXTRA_TAB_ID = "extra_tab_id"
         const val EXTRA_URL = "extra_url"
 
-        fun refreshAllWidgets(context: Context) {
+        private const val REQ_TAB_THIS_WEEK = 101
+        private const val REQ_TAB_UPCOMING = 102
+        private const val REQ_TAB_LAST_WEEK = 103
+        private const val REQ_REFRESH = 104
+        private const val REQ_OPEN_CONFIG = 200
+        private const val REQ_ITEM_TEMPLATE_BASE = 300
+
+        fun refreshAllWidgets(context: Context, statusOverride: String? = null) {
             val appWidgetManager = AppWidgetManager.getInstance(context)
             val component = ComponentName(context, AiRadarWidgetProvider::class.java)
             val ids = appWidgetManager.getAppWidgetIds(component)
             if (ids.isEmpty()) return
 
             for (id in ids) {
-                updateAppWidget(context, appWidgetManager, id)
+                updateAppWidget(context, appWidgetManager, id, statusOverride)
             }
             @Suppress("DEPRECATION")
             appWidgetManager.notifyAppWidgetViewDataChanged(ids, R.id.widget_list)
@@ -87,16 +100,17 @@ class AiRadarWidgetProvider : AppWidgetProvider() {
         private fun updateAppWidget(
             context: Context,
             appWidgetManager: AppWidgetManager,
-            appWidgetId: Int
+            appWidgetId: Int,
+            statusOverride: String? = null
         ) {
             val views = RemoteViews(context.packageName, R.layout.widget_ai_radar)
             val feed = RadarFeed.fromJson(RadarPrefs.getCachedJson(context))
             val selectedTab = RadarPrefs.getSelectedTab(context)
 
-            val updatedText = if (feed != null && feed.updatedAt.isNotBlank()) {
-                feed.updatedAt
-            } else {
-                "Chưa đồng bộ"
+            val updatedText = when {
+                !statusOverride.isNullOrBlank() -> statusOverride
+                feed != null && feed.updatedAt.isNotBlank() -> feed.updatedAt
+                else -> "Chưa đồng bộ"
             }
             views.setTextViewText(R.id.widget_updated_at, updatedText)
 
@@ -108,30 +122,30 @@ class AiRadarWidgetProvider : AppWidgetProvider() {
             }
             views.setTextViewText(R.id.widget_week_label, weekLabel)
 
-            // Style active/inactive tab buttons
+            // Explicit PendingIntents with distinct actions and requestCodes for all 3 tabs
             bindTabButton(
-                context,
-                views,
-                R.id.tab_this_week,
-                RadarFeed.TAB_THIS_WEEK,
-                selectedTab == RadarFeed.TAB_THIS_WEEK,
-                101
+                context = context,
+                views = views,
+                viewId = R.id.tab_this_week,
+                action = ACTION_TAB_THIS_WEEK,
+                isSelected = selectedTab == RadarFeed.TAB_THIS_WEEK,
+                requestCode = REQ_TAB_THIS_WEEK
             )
             bindTabButton(
-                context,
-                views,
-                R.id.tab_upcoming,
-                RadarFeed.TAB_UPCOMING,
-                selectedTab == RadarFeed.TAB_UPCOMING,
-                102
+                context = context,
+                views = views,
+                viewId = R.id.tab_upcoming,
+                action = ACTION_TAB_UPCOMING,
+                isSelected = selectedTab == RadarFeed.TAB_UPCOMING,
+                requestCode = REQ_TAB_UPCOMING
             )
             bindTabButton(
-                context,
-                views,
-                R.id.tab_last_week,
-                RadarFeed.TAB_LAST_WEEK,
-                selectedTab == RadarFeed.TAB_LAST_WEEK,
-                103
+                context = context,
+                views = views,
+                viewId = R.id.tab_last_week,
+                action = ACTION_TAB_LAST_WEEK,
+                isSelected = selectedTab == RadarFeed.TAB_LAST_WEEK,
+                requestCode = REQ_TAB_LAST_WEEK
             )
 
             // Header title opens MainActivity for quick configuration
@@ -140,19 +154,19 @@ class AiRadarWidgetProvider : AppWidgetProvider() {
             }
             val configPendingIntent = PendingIntent.getActivity(
                 context,
-                200,
+                REQ_OPEN_CONFIG,
                 configIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.widget_title, configPendingIntent)
 
-            // Manual refresh button (FLAG_IMMUTABLE)
+            // Explicit PendingIntent for manual Refresh button (requestCode 104)
             val refreshIntent = Intent(context, AiRadarWidgetProvider::class.java).apply {
                 action = ACTION_REFRESH
             }
             val refreshPendingIntent = PendingIntent.getBroadcast(
                 context,
-                201,
+                REQ_REFRESH,
                 refreshIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
@@ -161,7 +175,7 @@ class AiRadarWidgetProvider : AppWidgetProvider() {
             // ListView adapter
             val serviceIntent = Intent(context, AiRadarRemoteViewsService::class.java).apply {
                 putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
-                data = Uri.parse(toUri(Intent.URI_INTENT_SCHEME))
+                data = Uri.parse("airadar://widget/$appWidgetId")
             }
             @Suppress("DEPRECATION")
             views.setRemoteAdapter(R.id.widget_list, serviceIntent)
@@ -173,7 +187,7 @@ class AiRadarWidgetProvider : AppWidgetProvider() {
             }
             val openUrlPendingIntent = PendingIntent.getBroadcast(
                 context,
-                300 + appWidgetId,
+                REQ_ITEM_TEMPLATE_BASE + appWidgetId,
                 openUrlTemplate,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
             )
@@ -186,7 +200,7 @@ class AiRadarWidgetProvider : AppWidgetProvider() {
             context: Context,
             views: RemoteViews,
             viewId: Int,
-            tabId: String,
+            action: String,
             isSelected: Boolean,
             requestCode: Int
         ) {
@@ -199,8 +213,7 @@ class AiRadarWidgetProvider : AppWidgetProvider() {
             views.setTextColor(viewId, textColor)
 
             val tabIntent = Intent(context, AiRadarWidgetProvider::class.java).apply {
-                action = ACTION_SELECT_TAB
-                putExtra(EXTRA_TAB_ID, tabId)
+                this.action = action
             }
             val tabPendingIntent = PendingIntent.getBroadcast(
                 context,
