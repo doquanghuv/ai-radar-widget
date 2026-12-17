@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 21:27",
+  "updatedAt": "2026-12-17 11:36",
   "timezone": "Asia/Ho_Chi_Minh",
   "weeks": [
     {
@@ -7,46 +7,46 @@
       "label": "Tuần 51 (14/12 – 20/12)",
       "items": [
         {
-          "date": "16/12",
-          "title": "Adobe cho phép người dùng tắt tính năng AI tạo sinh",
-          "tag": "tool",
-          "source": "TechCrunch AI",
-          "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/"
-        },
-        {
-          "date": "16/12",
-          "title": "Nhiều tiểu bang kiện các hãng lớn dừng phát triển AI nguy hiểm",
-          "tag": "news",
-          "source": "The Verge AI",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity"
-        },
-        {
-          "date": "15/12",
-          "title": "Google ra mắt mô hình quyết định Gemini Decision 2",
+          "date": "17/12",
+          "title": "Meta ra mắt Muse hỗ trợ tạo ảnh và video trên kính AI",
           "tag": "release",
-          "source": "Google DeepMind",
-          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+          "source": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/"
+        },
+        {
+          "date": "16/12",
+          "title": "Google ra mắt Titanium - mô hình an ninh mạng chuyên dụng",
+          "tag": "release",
+          "source": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
+        },
+        {
+          "date": "16/12",
+          "title": "Adobe Photoshop và Lightroom cho phép tắt tính năng AI",
+          "tag": "tool",
+          "source": "The Verge AI",
+          "url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai"
         },
         {
           "date": "15/12",
-          "title": "Google phát hành tính năng computer use miễn phí trên Mac",
+          "title": "Google cung cấp miễn phí tính năng Computer Use trên Mac",
           "tag": "tool",
           "source": "The Verge AI",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free"
         },
         {
           "date": "15/12",
-          "title": "Claude bổ sung tính năng tạo widget trực tiếp trên iOS và Android",
-          "tag": "tool",
-          "source": "TechCrunch AI",
-          "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/"
+          "title": "The New York Times ký thỏa thuận bản quyền AI với Google",
+          "tag": "news",
+          "source": "The Verge AI",
+          "url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal"
         },
         {
-          "date": "15/12",
-          "title": "Google giới thiệu Lyria 4 với khả năng kiểm soát cấu trúc nhạc",
-          "tag": "release",
+          "date": "16/12",
+          "title": "Google nới lỏng chính sách AI trong trường học sau án phạt",
+          "tag": "news",
           "source": "The Verge AI",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1056741/google-lyria-4-ai-music"
+          "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc"
         }
       ]
     },
