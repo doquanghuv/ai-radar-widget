@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 11:36",
+  "updatedAt": "2026-12-18 10:52",
   "timezone": "Asia/Ho_Chi_Minh",
   "weeks": [
     {
@@ -8,45 +8,45 @@
       "items": [
         {
           "date": "17/12",
-          "title": "Meta ra mắt Muse hỗ trợ tạo ảnh và video trên kính AI",
+          "title": "Thinking Machines ra mắt mô hình AI thời gian thực",
           "tag": "release",
           "source": "TechCrunch AI",
-          "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/"
+          "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
         },
         {
-          "date": "16/12",
-          "title": "Google ra mắt Titanium - mô hình an ninh mạng chuyên dụng",
+          "date": "17/12",
+          "title": "Mistral ra mắt hai mô hình nguồn mở mới",
           "tag": "release",
           "source": "TechCrunch AI",
-          "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
+          "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+        },
+        {
+          "date": "17/12",
+          "title": "Claude bổ sung tính năng đọc chính tả và gọi thoại",
+          "tag": "tool",
+          "source": "The Verge AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation"
+        },
+        {
+          "date": "17/12",
+          "title": "Lovable cho phép tạo ứng dụng iOS và Android bằng AI",
+          "tag": "tool",
+          "source": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/"
         },
         {
           "date": "16/12",
-          "title": "Adobe Photoshop và Lightroom cho phép tắt tính năng AI",
-          "tag": "tool",
-          "source": "The Verge AI",
-          "url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai"
-        },
-        {
-          "date": "15/12",
-          "title": "Google cung cấp miễn phí tính năng Computer Use trên Mac",
-          "tag": "tool",
-          "source": "The Verge AI",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free"
-        },
-        {
-          "date": "15/12",
-          "title": "The New York Times ký thỏa thuận bản quyền AI với Google",
-          "tag": "news",
-          "source": "The Verge AI",
-          "url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal"
+          "title": "Google DeepMind ra mắt Gemini Live 1 và Duplex 1",
+          "tag": "release",
+          "source": "Google DeepMind",
+          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
         },
         {
           "date": "16/12",
-          "title": "Google nới lỏng chính sách AI trong trường học sau án phạt",
-          "tag": "news",
+          "title": "Meta tích hợp mô hình Muse lên kính thông minh Ray-Ban",
+          "tag": "tool",
           "source": "The Verge AI",
-          "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc"
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse"
         }
       ]
     },
