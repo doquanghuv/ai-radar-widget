@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 10:52",
+  "updatedAt": "2026-12-19 10:48",
   "timezone": "Asia/Ho_Chi_Minh",
   "weeks": [
     {
@@ -7,46 +7,46 @@
       "label": "Tuần 51 (14/12 – 20/12)",
       "items": [
         {
-          "date": "17/12",
-          "title": "Thinking Machines ra mắt mô hình AI thời gian thực",
+          "date": "18/12",
+          "title": "OpenAI ra mắt GPT-Live-1.2 hỗ trợ video full-duplex",
           "tag": "release",
+          "source": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2"
+        },
+        {
+          "date": "18/12",
+          "title": "ChatGPT bổ sung tính năng trò chuyện video trực tiếp",
+          "tag": "tool",
           "source": "TechCrunch AI",
-          "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
+          "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+        },
+        {
+          "date": "18/12",
+          "title": "ChatGPT Skydive voice control chính thức có trên Windows",
+          "tag": "tool",
+          "source": "The Verge AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
         },
         {
           "date": "17/12",
-          "title": "Mistral ra mắt hai mô hình nguồn mở mới",
+          "title": "Mistral ra mắt 2 model AI nguồn mở mới cạnh tranh với Trung Quốc",
           "tag": "release",
           "source": "TechCrunch AI",
           "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
         },
         {
           "date": "17/12",
-          "title": "Claude bổ sung tính năng đọc chính tả và gọi thoại",
+          "title": "Anthropic ra mắt tính năng Quick Write dictation cho Claude",
           "tag": "tool",
           "source": "The Verge AI",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation"
         },
         {
-          "date": "17/12",
-          "title": "Lovable cho phép tạo ứng dụng iOS và Android bằng AI",
-          "tag": "tool",
-          "source": "TechCrunch AI",
-          "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/"
-        },
-        {
           "date": "16/12",
-          "title": "Google DeepMind ra mắt Gemini Live 1 và Duplex 1",
+          "title": "Google DeepMind giới thiệu Gemini Live Duplex 1 và Gemini Tita...",
           "tag": "release",
           "source": "Google DeepMind",
           "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
-        },
-        {
-          "date": "16/12",
-          "title": "Meta tích hợp mô hình Muse lên kính thông minh Ray-Ban",
-          "tag": "tool",
-          "source": "The Verge AI",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse"
         }
       ]
     },
